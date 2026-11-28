@@ -74,6 +74,39 @@ export default function ChatBot() {
 
   return (
     <>
+      {/* Text bubble */}
+      <AnimatePresence>
+        {!open && (
+          <motion.div
+            initial={{ opacity: 0, x: 20, scale: 0.8 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: 20, scale: 0.8 }}
+            transition={{ duration: 0.4, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-[82px] right-6 z-50 pointer-events-none"
+          >
+            <div
+              className="px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap"
+              style={{
+                background: "var(--color-bg-card)",
+                border: "1px solid var(--color-border-hover)",
+                color: "var(--color-text-primary)",
+                boxShadow: "0 8px 24px rgba(0,0,0,0.3)",
+              }}
+            >
+              Hi! Let&apos;s Connect
+              <div
+                className="absolute -bottom-1.5 right-6 w-3 h-3 rotate-45"
+                style={{
+                  background: "var(--color-bg-card)",
+                  borderRight: "1px solid var(--color-border-hover)",
+                  borderBottom: "1px solid var(--color-border-hover)",
+                }}
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Floating trigger button */}
       <motion.button
         onClick={() => setOpen(!open)}
@@ -105,24 +138,28 @@ export default function ChatBot() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </motion.svg>
           ) : (
-            <motion.svg
-              key="chat"
+            <motion.span
+              key="robot"
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="w-6 h-6 text-[var(--color-bg)]"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={1.5}
+              className="text-2xl"
+              style={{ display: "inline-block" }}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"
-              />
-            </motion.svg>
+              <motion.span
+                animate={{ rotate: [0, 14, -8, 14, -4, 10, 0] }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  repeatDelay: 3,
+                  ease: "easeInOut",
+                }}
+                style={{ display: "inline-block", originX: 0.7, originY: 0.7 }}
+              >
+                🤖
+              </motion.span>
+            </motion.span>
           )}
         </AnimatePresence>
       </motion.button>
